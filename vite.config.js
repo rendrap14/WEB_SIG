@@ -16,16 +16,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    assetsDir: 'assets',
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'vue-vendor': ['vue', 'vue-router', 'vuex'],
-          'ui-components': ['swiper', 'wowjs'],
-          'utils': ['axios', 'moment']
-        }
-      }
-    }
+    assetsDir: 'assets'
   },
   css: {
     postcss: './postcss.config.js',
