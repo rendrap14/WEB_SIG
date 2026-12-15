@@ -13,13 +13,13 @@
       </div>
     </div>
 
-    <div v-observe class="scroll-reveal">
+    <div>
       <StatisticsSection />
     </div>
 
     <section class="py-5 bg-white">
       <div class="container py-3">
-        <div v-observe class="text-center mb-5 scroll-reveal">
+        <div class="text-center mb-5">
           <span class="text-primary fw-bold text-uppercase small tracking-widest">Peta Tematik GIS</span>
           <h2 class="fw-bold display-6 mb-2">Visualisasi Peta Kepadatan Penduduk</h2>
           <p class="text-muted mx-auto" style="max-width: 700px;">
@@ -28,7 +28,7 @@
         </div>
         <div class="row g-4 align-items-center mb-5">
           <div class="col-lg-5">
-            <div v-observe class="card border-0 shadow-sm rounded-4 p-4 bg-light h-100 scroll-reveal-left">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-light h-100">
               <h4 class="fw-bold text-primary mb-3"><i class="fas fa-book-reader me-2"></i>Penjelasan Jurnal</h4>
               <p class="text-muted mb-0" style="line-height: 1.8;">
                 Berdasarkan isi jurnal penelitian, peta kepadatan penduduk menunjukkan bahwa tingkat kepadatan antar kecamatan di Kabupaten Kendal tidak merata. Rata-rata kepadatan penduduk Kabupaten Kendal tercatat sebesar 1.072 jiwa/km². <strong>Kecamatan Kendal</strong> memiliki kepadatan penduduk tertinggi sebesar <strong>2.276 jiwa/km²</strong>, sedangkan <strong>Kecamatan Singorojo</strong> memiliki kepadatan terendah sebesar <strong>468 jiwa/km²</strong>. Kepadatan penduduk menunjukkan tingkat konsentrasi penduduk dalam suatu wilayah, yang digunakan bersama jumlah penduduk dan industri manufaktur untuk melihat karakteristik wilayah.
@@ -36,7 +36,7 @@
             </div>
           </div>
           <div class="col-lg-7">
-            <div v-observe class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 scroll-reveal-right">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
               <div class="card-body p-0" style="height: 400px;">
                 <iframe src="maps-data/kepadatan/index.html" class="w-100 h-100 border-0" title="Peta Kepadatan Penduduk"></iframe>
               </div>
@@ -47,7 +47,7 @@
     </section>
 
     <section class="py-5 bg-light">
-      <div v-observe class="container py-3 scroll-reveal">
+      <div class="container py-3">
         <DataTableSection 
           title="Tabel Statistik Kepadatan Penduduk Per Kecamatan"
           subtitle="Analisis perbandingan kepadatan jiwa per kilometer persegi"
@@ -68,40 +68,6 @@ export default defineComponent({
   components: {
     StatisticsSection,
     DataTableSection
-  },
-  directives: {
-    observe: {
-      mounted(el) {
-        el.classList.add('hidden-reveal');
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active-reveal');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.15 });
-        observer.observe(el);
-      }
-    }
   }
 })
 </script>
-
-<style scoped>
-.hidden-reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.scroll-reveal-left {
-  transform: translateX(-50px);
-}
-.scroll-reveal-right {
-  transform: translateX(50px);
-}
-.hidden-reveal.active-reveal {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-</style>

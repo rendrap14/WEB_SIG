@@ -35,7 +35,7 @@ export default {
   min-height: 100vh;
 }
 
-/* Page Transitions & Performance Optimization */
+/* Lightweight & Instant Page Fade Transition */
 .fade-slide-enter-active,
 .fade-slide-leave-active,
 .popup-enter-active,
@@ -44,64 +44,26 @@ export default {
 .slide-left-leave-active,
 .slide-right-enter-active,
 .slide-right-leave-active {
-  will-change: transform, opacity;
+  transition: opacity 0.15s ease;
 }
 
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
-}
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translate3d(0, -10px, 0);
-}
-
-.popup-enter-active,
-.popup-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.popup-enter-from {
-  opacity: 0;
-  transform: scale3d(0.97, 0.97, 1);
-}
-.popup-leave-to {
-  opacity: 0;
-  transform: scale3d(1.03, 1.03, 1);
-}
-
-.slide-left-enter-active,
-.slide-left-leave-active,
-.slide-right-enter-active,
-.slide-right-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.slide-left-enter-from {
-  opacity: 0;
-  transform: translate3d(20px, 0, 0);
-}
-.slide-left-leave-to {
-  opacity: 0;
-  transform: translate3d(-20px, 0, 0);
-}
-.slide-right-enter-from {
-  opacity: 0;
-  transform: translate3d(-20px, 0, 0);
-}
+.fade-slide-enter-from,
+.fade-slide-leave-to,
+.popup-enter-from,
+.popup-leave-to,
+.slide-left-enter-from,
+.slide-left-leave-to,
+.slide-right-enter-from,
 .slide-right-leave-to {
   opacity: 0;
-  transform: translate3d(20px, 0, 0);
 }
 
-/* Card Hover Effect */
+/* Subtle Card Hover */
 .card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 .card:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: 0 .4rem .8rem rgba(0,0,0,0.08) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 .3rem .6rem rgba(0,0,0,0.05) !important;
 }
 </style>
